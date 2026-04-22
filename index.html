@@ -71,19 +71,37 @@
   </div>
 
   <script>
-    function calculateCritValue() {
-      const critRate = parseFloat(document.getElementById("critrate").value);
-      const critDamage = parseFloat(document.getElementById("critdamage").value);
+  function calculateCritValue() {
+    const critRate = parseFloat(document.getElementById("critrate").value);
+    const critDamage = parseFloat(document.getElementById("critdamage").value);
 
-      if (isNaN(critRate) || isNaN(critDamage)) {
-        document.getElementById("result").textContent = "please enter valid numbers";
-        return;
-      }
-
-      const result = critRate * 2 + critDamage;
-      document.getElementById("result").textContent =
-        `your artifact's crit value is: ${result}`;
+    if (isNaN(critRate) || isNaN(critDamage)) {
+      document.getElementById("result").textContent = "please enter valid numbers";
+      return;
     }
-  </script>
+
+    const result = critRate * 2 + critDamage;
+    let message = "";
+
+    if (result >= 0 && result <= 10) {
+      message = "not so sure about this one...";
+    } else if (result <= 20) {
+      message = "getting there!";
+    } else if (result <= 30) {
+      message = "not bad!";
+    } else if (result <= 40) {
+      message = "you have my stamp of approval.";
+    } else if (result <= 45) {
+      message = "we're in the big leagues now...";
+    } else if (result <= 48) {
+      message = "rngesus would be proud.";
+    } else {
+      message = "your artifact has transcended its mortal shell and has gone where no artifact has gone before.";
+    }
+
+    document.getElementById("result").textContent =
+      `your artifact's crit value is: ${result}. ${message}`;
+  }
+</script>
 </body>
 </html>
